@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Margin
 
-## Getting Started
+Minimal dark reading ritual for arXiv-powered papers.
 
-First, run the development server:
+## What it does
+
+- recent paper queue from arXiv metadata
+- search across arXiv papers
+- clean HTML-first reader when arXiv HTML exists
+- abstract fallback when HTML is missing
+- AI brief via OpenAI when `OPENAI_API_KEY` is set
+- local fallback brief when no key is present
+- saved text highlights in `localStorage`
+- browser text-to-speech for summary or full paper
+
+## Stack
+
+- Next.js 16 app router
+- direct arXiv Atom API + HTML paper fetch
+- `fast-xml-parser` for Atom
+- `cheerio` for HTML cleanup/extraction
+
+## Run
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
+bun install
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Env
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Copy `.env.example` to `.env.local`.
 
-## Learn More
+```bash
+OPENAI_API_KEY=
+OPENAI_MODEL=gpt-4.1-mini
+```
 
-To learn more about Next.js, take a look at the following resources:
+Without `OPENAI_API_KEY`, Margin still works and falls back to abstract-based summaries.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Notes
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- arXiv HTML is not available for every paper yet. Margin falls back gracefully.
+- Speech uses the browser `speechSynthesis` API, so voice quality depends on the device/browser.
+- Product acknowledgment included per arXiv API guidance:
+  `Thank you to arXiv for use of its open access interoperability.`
